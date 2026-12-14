@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Generator System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">▤</span> Invoicer</div>
+  <button class="btn primary" id="newBtn">+ New invoice</button>
+</header>
+
+<!-- Dashboard -->
+<main id="v-list" class="view">
+  <section class="stats">
+    <div class="stat"><span>Total invoices</span><b id="s-count">0</b></div>
+    <div class="stat"><span>Total revenue (paid)</span><b id="s-rev">0</b></div>
+    <div class="stat paid"><span>Paid invoices</span><b id="s-paid">0</b></div>
+    <div class="stat unpaid"><span>Unpaid invoices</span><b id="s-unpaid">0</b></div>
+  </section>
+  <section class="panel">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search by invoice number or customer" aria-label="Search invoices">
+      <select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Paid</option><option>Unpaid</option><option>Pending</option></select>
+      <select id="fSort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="high">Highest amount</option><option value="low">Lowest amount</option></select>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden><h2>No invoices yet</h2><p>Create your first invoice to see it here.</p></div>
+  </section>
+</main>
+
+<!-- Editor -->
+<main id="v-edit" class="view" hidden>
+  <form id="form" novalidate>
+    <div class="bar"><h1 id="eTitle">New invoice</h1>
+      <div><button type="button" class="btn ghost" id="eCancel">Cancel</button> <button type="submit" class="btn primary">Save invoice</button></div></div>
+    <div class="cols">
+      <fieldset class="panel"><legend>Your company</legend>
+        <div class="logo-row"><div class="logo-box" id="logoBox">Logo</div>
+          <div><label class="btn ghost" for="logo">Upload logo</label><input type="file" id="logo" accept="image/*" hidden><button type="button" class="link" id="logoX">Remove</button></div></div>
+        <label>Company name *<input id="cName"></label>
+        <label>Address<textarea id="cAddr" rows="2"></textarea></label>
+        <div class="two"><label>Phone<input id="cPhone" type="tel"></label><label>Email<input id="cEmail" type="email"></label></div>
+      </fieldset>
+      <fieldset class="panel"><legend>Bill to</legend>
+        <label>Customer name *<input id="uName"></label>
+        <label>Address<textarea id="uAddr" rows="2"></textarea></label>
+        <div class="two"><label>Phone<input id="uPhone" type="tel"></label><label>Email<input id="uEmail" type="email"></label></div>
+      </fieldset>
+    </div>
+    <fieldset class="panel"><legend>Invoice details</legend>
+      <div class="four">
+        <label>Invoice number<input id="num" readonly></label>
+        <label>Invoice date<input id="date" type="date"></label>
+        <label>Due date<input id="due" type="date"></label>
+        <label>Status<select id="status"><option>Unpaid</option><option>Pending</option><option>Paid</option></select></label>
+      </div>
+    </fieldset>
+    <fieldset class="panel"><legend>Items</legend>
+      <div class="items-head"><span>Description</span><span>Qty</span><span>Unit price</span><span>Total</span><span></span></div>
+      <div id="items"></div>
+      <button type="button" class="btn ghost" id="addItem">+ Add item</button>
+    </fieldset>
+    <div class="cols">
+      <fieldset class="panel"><legend>Adjustments</legend>
+        <div class="three">
+          <label>Tax (%)<input id="tax" type="number" min="0" max="100" step="0.01" value="0"></label>
+          <label>Discount (%)<input id="disc" type="number" min="0" max="100" step="0.01" value="0"></label>
+          <label>Currency<select id="cur"><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>CAD</option><option>AUD</option></select></label>
+        </div>
+        <label>Notes<textarea id="notes" rows="2" placeholder="Payment terms, bank details, thank-you note"></textarea></label>
+      </fieldset>
+      <div class="panel totals">
+        <div><span>Subtotal</span><b id="t-sub"></b></div>
+        <div><span>Discount</span><b id="t-disc"></b></div>
+        <div><span>Tax</span><b id="t-tax"></b></div>
+        <div class="grand"><span>Grand total</span><b id="t-grand"></b></div>
+      </div>
+    </div>
+    <p class="err" id="formErr"></p>
+  </form>
+</main>
+
+<!-- Preview -->
+<main id="v-view" class="view" hidden>
+  <div class="bar noprint"><button class="btn ghost" id="vBack">← Back</button>
+    <div><button class="btn ghost" id="vEdit">Edit</button> <button class="btn ghost" id="vPrint">Print</button> <button class="btn primary" id="vPdf">Download PDF</button></div></div>
+  <p class="hint noprint">In the print window, choose “Save as PDF” as the destination.</p>
+  <article id="doc" class="doc"></article>
+</main>
+
+<dialog id="delDlg"><h2>Delete invoice?</h2><p id="delMsg"></p>
+  <div class="actions"><button class="btn ghost" id="delNo">Keep invoice</button><button class="btn danger" id="delYes">Delete</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
