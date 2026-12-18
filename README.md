@@ -143,7 +143,7 @@ The purpose of this project is to simplify invoice creation and management while
 
 **Huda Saed Osman**
 
-ICT Student | Programming & Web Development Enthusiast
+ICT Student | Programming & Web Development Enthusiast.
 
 ## 📄 License
 
