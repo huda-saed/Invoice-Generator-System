@@ -1,6 +1,6 @@
 # 🧾 Invoice Generator System
 
-A modern, responsive, and user-friendly Invoice Generator System built with **HTML5, CSS3, and Vanilla JavaScript**. This application helps businesses and individuals create, manage, calculate, and track invoices with a clean and professional dashboard.
+A modern, responsive, and user-friendly Invoice Generator System built with **HTML5, CSS3, and Vanilla JavaScript**. This application helps businesses and individuals create, mannage, calculate, and track invoices with a clean and professional dashboard.
 
 ## ✨ Features
 
